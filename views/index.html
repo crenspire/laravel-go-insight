@@ -1,0 +1,35 @@
+{{template "insight::layout" .}}
+
+{{define "content"}}
+<nav class="tabs">
+    {{range .Tabs}}<a href="{{.URL}}"{{if .Active}} class="active"{{end}}>{{.Label}}</a>{{end}}
+</nav>
+
+<form class="filters" method="get" action="{{.Base}}">
+    <input type="hidden" name="type" value="{{.Filter.Type}}">
+    {{if .Refresh}}<input type="hidden" name="refresh" value="1">{{end}}
+    <label>Tag <input type="text" name="tag" value="{{.Filter.Tag}}" placeholder="job:SendInvoice"></label>
+    <label>Status <input type="text" name="status" value="{{.Filter.Status}}" placeholder="500 or 5xx" size="8"></label>
+    <label class="check"><input type="checkbox" name="slow" value="1"{{if .Filter.Slow}} checked{{end}}> Slow queries</label>
+    <button type="submit">Filter</button>
+</form>
+
+{{if .Rows}}
+<table class="entries">
+    <thead><tr><th>Type</th><th>Entry</th><th>Tags</th><th>When</th></tr></thead>
+    <tbody>
+    {{range .Rows}}
+        <tr>
+            <td><span class="type type-{{.Type}}">{{.Type}}</span></td>
+            <td class="summary"><a href="{{.URL}}">{{.Summary}}</a><small>{{.Detail}}</small></td>
+            <td class="tags">{{range .TagList}}<span class="tag">{{.}}</span>{{end}}</td>
+            <td class="when" title="{{.CreatedAt.UTC.Format "2006-01-02 15:04:05.000 MST"}}">{{.CreatedAt.UTC.Format "15:04:05"}}</td>
+        </tr>
+    {{end}}
+    </tbody>
+</table>
+{{if .NextURL}}<p class="more"><a href="{{.NextURL}}">Older entries</a></p>{{end}}
+{{else}}
+<p class="empty">No entries yet.</p>
+{{end}}
+{{end}}

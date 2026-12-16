@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    {{if .Refresh}}<meta http-equiv="refresh" content="5">{{end}}
+    <title>{{.Title}} · Insight</title>
+    <link rel="stylesheet" href="{{vendorAsset "insight" "insight.css"}}">
+</head>
+<body>
+    <header class="bar">
+        <a class="brand" href="{{.Base}}">Insight</a>
+        <a class="refresh{{if .Refresh}} on{{end}}" href="{{.RefreshURL}}">{{if .Refresh}}Auto-refresh on{{else}}Auto-refresh off{{end}}</a>
+    </header>
+    <main>
+        {{block "content" .}}{{end}}
+    </main>
+</body>
+</html>

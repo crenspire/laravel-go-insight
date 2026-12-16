@@ -1,0 +1,28 @@
+{{template "insight::layout" .}}
+
+{{define "content"}}
+<p class="back"><a href="{{.Base}}?type={{.Entry.Type}}">&larr; {{.Title}}</a></p>
+
+<section class="card">
+    <h1><span class="type type-{{.Entry.Type}}">{{.Entry.Type}}</span> {{.Entry.Summary}}</h1>
+    <p class="meta">{{.Entry.Detail}} · {{.Entry.CreatedAt.UTC.Format "2006-01-02 15:04:05.000 MST"}} · batch <code>{{.Entry.BatchID}}</code></p>
+    {{with .Entry.TagList}}<p class="tags">{{range .}}<a class="tag" href="{{$.Base}}?tag={{.}}">{{.}}</a>{{end}}</p>{{end}}
+    <pre class="content">{{.Content}}</pre>
+</section>
+
+<section class="card">
+    <h2>Timeline</h2>
+    <table class="entries timeline">
+        <thead><tr><th>+ms</th><th>Type</th><th>Entry</th></tr></thead>
+        <tbody>
+        {{range .Timeline}}
+            <tr{{if .Current}} class="current"{{end}}>
+                <td class="offset">{{printf "%.2f" .OffsetMS}}</td>
+                <td><span class="type type-{{.Type}}">{{.Type}}</span></td>
+                <td class="summary"><a href="{{.URL}}">{{.Summary}}</a><small>{{.Detail}}</small></td>
+            </tr>
+        {{end}}
+        </tbody>
+    </table>
+</section>
+{{end}}
