@@ -1,7 +1,7 @@
 # Insight
 
 <!-- crenspire:header -->
-[![Go Reference](https://pkg.go.dev/badge/github.com/crenspire/laravel-go-insight.svg)](https://pkg.go.dev/github.com/crenspire/laravel-go-insight) ![Laravel Go 0.3](https://img.shields.io/badge/Laravel%20Go-0.3-ff2d20) ![Go 1.27+](https://img.shields.io/badge/go-1.27%2B-00add8) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/crenspire/laravel-go-insight.svg)](https://pkg.go.dev/github.com/crenspire/laravel-go-insight) ![Laravel Go 0.4](https://img.shields.io/badge/Laravel%20Go-0.4-ff2d20) ![Go 1.27+](https://img.shields.io/badge/go-1.27%2B-00add8) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Also available for Laravel Rust: [crenspire/laravel-rust-insight](https://github.com/crenspire/laravel-rust-insight).
 
@@ -26,7 +26,7 @@ Also available for Laravel Rust: [crenspire/laravel-rust-insight](https://github
 Insight is a lightweight debug dashboard for [Laravel Go](https://go.laravel.com) applications. It records what each request, queued job, console command, and scheduled task did (its queries, log lines, reported errors, cache reads, emails, and outgoing HTTP requests) and shows them on a few server-rendered pages, grouped into a timeline per request.
 
 > [!WARNING]
-> Insight targets Laravel Go 0.3, which is a beta. It may break with framework releases until Laravel Go reaches 1.0.
+> Insight targets Laravel Go 0.4, which is a beta. It may break with framework releases until Laravel Go reaches 1.0.
 
 Insight keeps its overhead low: entries collect in memory while the request or job runs and are written in one batch after the response is sent. Requests to the dashboard itself are never recorded.
 
@@ -200,7 +200,7 @@ Run the package's own tests with `go mod tidy && go test ./...`.
 <a name="limitations"></a>
 ## Limitations
 
-Laravel Go 0.3 doesn't let a package see everything, so Insight doesn't record:
+Laravel Go 0.4 doesn't let a package see everything, so Insight doesn't record:
 
 - **Query bindings.** Laravel leaves bound values out of its query log line and `db.ExecutedQuery` on purpose. Insight's `bindings` is always `null`. Failed queries appear only as the error they cause.
 - **Dispatched jobs.** There's no event when a job is dispatched, so Insight records attempts that workers process. Jobs on the `sync` connection dispatch no `JobProcessed`, so their queries and lines join the request that ran them, or are written by the flush tick a minute later.
